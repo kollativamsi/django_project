@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+<form action="" method="post">
+    {% csrf_token %}
+    <label for="">
+        Employee No
+        <input type="number" name="eno">
+    </label><br><br>
+    <label for="">
+        Employee name
+        <input type="text" name="ename">
+    </label><br><br>
+    <label for="">
+        Employee Salary
+        <input type="number" name="esal">
+    </label><br><br>
+    <button class="btn">Insert</button>
+</form>
+{% if obj %}
+<p>Below details are inserted </p>
+<p>{{obj.empno}} {{obj.empname}} {{obj.salary}}</p>
+{% endif %}
+
+{% endblock %}

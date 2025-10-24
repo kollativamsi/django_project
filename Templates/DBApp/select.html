@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+<table border="1" cellspacing="0">
+    <tr>
+    <th>Empno</th>
+    <th>Empname</th>
+    <th>Empsalary</th>
+    </tr>
+    {% for rec in employees%}
+    <tr>
+        <td>{{rec.empno}}</td>
+        <td>{{rec.empname}}</td>
+        <td>{{rec.salary}}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

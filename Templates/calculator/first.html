@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+<div class="form">
+    <form action="" onsubmit="return validate()" method="post">
+        {% csrf_token %}
+    <label for="">
+        value 1
+        <input type="text" name="t1" id="t1"><br><br>
+    </label>
+    <label for="">
+        value 2
+        <input type="text" name="t2" id="t2"><br><br>
+    </label>
+    <button class="btn" name="add">add</button>
+    <button class="btn" name="sub">sub</button>
+    <button class="btn" name="multi">multi</button>
+    <button class="btn" name="div">div</button>
+    </form>
+    <!--If you want to chang the buttonn colors then -->
+    {% if action == 'Addition' %}
+        <p style="color:red;"> {{ action|upper }} {{ result }}</p>
+    {% elif action == 'Subtraction'%}
+        <p style="color:green;"> {{ action|upper }} {{ result }}</p>    
+    {% elif action == 'Multiplication' %}
+        <p style="color:orange;"> {{ action|upper }} {{ result }}</p>
+    {% elif action == 'Division' %}
+        <p style="color:black;"> {{ action|upper }} {{ result }}</p>    
+    {% endif %}
+</div>
+<script src="{% static 'js/validation.js' %}">
+</script>
+{% endblock %}
